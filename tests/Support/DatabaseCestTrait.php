@@ -26,7 +26,7 @@ use Yiisoft\Injector\Injector;
  * Trait for Cest classes that need the dcore CMS schema.
  *
  * Lifecycle per Cest:
- * 1. clean DB (migrate down) + migrate up — once before the first test
+ * 1. clean DB (drop all tables) + migrate up — once before the first test
  * 2. clear schema caches — before each test
  * 3. run all tests
  * 4. leave DB as-is
@@ -51,7 +51,7 @@ trait DatabaseCestTrait
 
         $className = static::class;
         if (isset(self::$setupDone[$className]) === false) {
-            $this->migrateDown();
+            $this->dropAllTables();
             $this->migrateUp();
             self::$setupDone[$className] = true;
         }
@@ -80,17 +80,13 @@ trait DatabaseCestTrait
         $this->service->setSourceNamespaces([self::NAMESPACE]);
     }
 
-    private function migrateDown(): void
+    private function dropAllTables(): void
     {
-        $applied = array_keys($this->migrator->getHistory());
-        if (empty($applied) === true) {
-            return;
-        }
-
         $this->db->createCommand('SET FOREIGN_KEY_CHECKS = 0')->execute();
         try {
-            foreach ($applied as $class) {
-                $this->migrator->down($this->service->makeMigration($class));
+            $tables = $this->db->createCommand('SHOW TABLES')->queryColumn();
+            foreach ($tables as $table) {
+                $this->db->createCommand('DROP TABLE IF EXISTS `' . $table . '`')->execute();
             }
         } finally {
             $this->db->createCommand('SET FOREIGN_KEY_CHECKS = 1')->execute();
