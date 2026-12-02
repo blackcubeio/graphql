@@ -9,7 +9,7 @@
 | Namespace | `Blackcube\Graphql` |
 | Endpoint | `Handlers\Graphql` (PSR-15 handler), `Middlewares\PreviewMiddleware` (pass-through), `Middlewares\PsrGraphqlMiddleware` (PSR-15 mount), `Middlewares\LaravelGraphqlMiddleware` + `Laravel\GraphqlServiceProvider` |
 | Types | `Types\TypeFactory` (static registry), `QueryType`, `ContentType`, `TagType`, `BlocType`, `MenuType`, `SlugType`, `XeoType`, `LanguageType`, `ParameterType`, `AuthorType`, `SearchResultType`, inputs `PaginationInput`, `ContentFilterInput`, `TagFilterInput` |
-| Requires | PHP ^8.2, `blackcube/dcore` ^1.0, `blackcube/injector` ^1.0, `webonyx/graphql-php` ^15.38, `httpsoft/http-message` ^1.1, `psr/http-message` ^2.0, `psr/http-server-handler` ^1.0, `psr/http-server-middleware` ^1.0, `psr/log` ^3.0. Suggests `illuminate/http` ^12 for the Laravel pieces. |
+| Requires | PHP ^8.2, `blackcube/dcore` ^1.0, `blackcube/injector` ^1.0, `webonyx/graphql-php` ^15.43, `httpsoft/http-message` ^1.1, `psr/http-message` ^2.0, `psr/http-server-handler` ^1.0, `psr/http-server-middleware` ^1.0, `psr/log` ^3.0. Suggests `illuminate/http` ^12 for the Laravel pieces. |
 | Yii config | config-plugin: `config/common/params.php` (`blackcube/graphql`: `routePrefix`, `debug`, `fastSchema`), `config/common/di.php` (`Graphql` with `debug` and `fastSchema`), `config/routes.php` (the POST route). Laravel: `config/laravel/blackcube-graphql.php`. |
 | License | BSD-3-Clause |
 
