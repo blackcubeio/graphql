@@ -2,12 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [2.0.0] - 2026-12-23
 
 ### Changed
 
 - The major version follows the Blackcube 2.0.0 packages.
-- Requires `blackcube/dcore` and `blackcube/injector` `^2.0`.
+- Requires `blackcube/dcore`, `blackcube/fileprovider` and `blackcube/injector` `^2.0`.
 
 ## [1.1.0] - 2026-12-02
 
