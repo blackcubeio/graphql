@@ -7,11 +7,14 @@ composer require blackcube/graphql
 ## Requirements
 
 - PHP 8.2+
-- `blackcube/dcore ^1.0`
-- `webonyx/graphql-php ^15.33`
+- `blackcube/dcore ^2.0`
+- `blackcube/fileprovider ^2.0`
+- `blackcube/injector ^2.0`
+- `webonyx/graphql-php ^15.43`
 - `psr/http-message ^2.0`
 - `psr/http-server-handler ^1.0`
 - `psr/http-server-middleware ^1.0`
+- `psr/log ^3.0`
 - `httpsoft/http-message ^1.1`
 
 ## Configuration

@@ -19,7 +19,7 @@
 
 ## PSR
 
-The container provides `PsrGraphqlMiddleware` by autowiring (`Graphql`, `PreviewMiddleware`), hence the PSR-17 factories and `JsonLdBuilderInterface`; the `blackcube/ssr` PSR definitions cover them (`docs/installation.md:57-73`).
+The container provides `PsrGraphqlMiddleware` by autowiring (`Graphql`, `PreviewMiddleware`), hence the PSR-17 factories and `JsonLdBuilderInterface`; the `blackcube/ssr` PSR definitions cover them (`docs/installation.md:59-75`).
 
 ## Laravel
 
@@ -27,4 +27,4 @@ The container provides `PsrGraphqlMiddleware` by autowiring (`Graphql`, `Preview
 
 ## Tests
 
-One Codeception suite, `Integration` (`tests/Integration.suite.yml`), run with `vendor/bin/codecept run`; the database and the container come from `tests/_bootstrap.php`. `TypeFactory::reset()` clears the static type caches between tests.
+One Codeception suite, `Integration` (`tests/Integration.suite.yml`), run with `vendor/bin/codecept run`; the database connection and the container are built before each test by `tests/Support/DatabaseCestTrait.php:67,75` (`tests/_bootstrap.php` only loads the autoloader and `.env`). No test calls `TypeFactory::reset()`: the static type caches live for the whole run.

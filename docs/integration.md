@@ -7,7 +7,7 @@ The package is built on PSR interfaces:
 | Interface | Implementation | Purpose |
 |---|---|---|
 | `RequestHandlerInterface` (PSR-15) | `Graphql` | Handles GraphQL POST requests |
-| `MiddlewareInterface` (PSR-15) | `PreviewMiddleware` | Preview mode injection |
+| `MiddlewareInterface` (PSR-15) | `PreviewMiddleware` | Pass-through, hands the request to the next handler |
 | `MiddlewareInterface` (PSR-15) | `PsrGraphqlMiddleware` | Answers POST on the route prefix, hands everything else over |
 | `ResponseFactoryInterface` (PSR-17) | (auto-wired) | HTTP response creation |
 | `StreamFactoryInterface` (PSR-17) | (auto-wired) | Stream creation for response body |
@@ -26,7 +26,7 @@ This allows GraphQL fields to resolve directly from dcore model getters without 
 
 ### Preview middleware
 
-`PreviewMiddleware` is a pass-through middleware. The `PreviewManager` is resolved via Injector directly in `ScopedQuery` — the middleware ensures it is in the middleware chain for proper DI resolution.
+`PreviewMiddleware` is a pass-through middleware: it has no dependency and hands the request to the next handler. The `PreviewManager` is resolved via Injector directly in the scopes of dcore's `ScopableQuery`.
 
 When preview mode is active, `publishable()` and `available()` scopes are relaxed, making unpublished content visible through GraphQL.
 
@@ -55,7 +55,7 @@ Route::post($routePrefix)
 
 ### Schema caching
 
-Elastic type building queries `ElasticSchema` once per request. Schema caching is handled globally via `BaseElastic` in dcore — one query for all elastic schemas across all entity types.
+Elastic type building queries `ElasticSchema` once per process. `TypeFactory` reads every active, non-Xeo schema with a single `ElasticSchema::query()` on the dcore model and keeps the built types in static properties.
 
 ## Laravel
 

@@ -183,7 +183,7 @@ search(query: "newsletter", pagination: { size: 10 }) {
 
 ## Input types
 
-### PaginationInput
+### Pagination
 
 | Field | Type | Default |
 |---|---|---|
@@ -194,7 +194,7 @@ search(query: "newsletter", pagination: { size: 10 }) {
 contents(pagination: { size: 10, offset: 20 }) { ... }
 ```
 
-### ContentFilterInput
+### ContentFilter
 
 | Field | Type | Description |
 |---|---|---|
@@ -207,7 +207,7 @@ contents(pagination: { size: 10, offset: 20 }) { ... }
 contents(filters: { typeId: 1, languageId: "fr", level: 1 }) { ... }
 ```
 
-### TagFilterInput
+### TagFilter
 
 | Field | Type | Description |
 |---|---|---|
