@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -16,7 +16,7 @@ use GraphQL\Type\Definition\Type;
 /**
  * Root GraphQL query: entry points to contents, tags, menus, languages, authors, parameters and search.
  *
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
